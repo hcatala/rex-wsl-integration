@@ -1,0 +1,14 @@
+*.log
+*.bak
+*.bak-*
+*.local
+.env
+.env.*
+*.pem
+*.key
+id_ed25519*
+rex_wsl_ed25519*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

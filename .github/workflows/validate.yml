@@ -1,0 +1,28 @@
+name: Validate PowerShell syntax
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse scripts (no execution)
+        shell: ${{ matrix.shell }}
+        run: |
+          $failed = $false
+          foreach ($file in Get-ChildItem -Path . -Filter '*.ps1' -File) {
+              $tokens = $null
+              $errors = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors)
+              if ($errors.Count -gt 0) {
+                  $errors | ForEach-Object { Write-Host $_.Message }
+                  $failed = $true
+              }
+          }
+          if ($failed) { exit 1 }

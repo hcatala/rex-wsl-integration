@@ -1,0 +1,10 @@
+# Merge into %USERPROFILE%\.wslconfig; do not overwrite existing settings.
+# Tested with WSL 3.0.5.0 on Windows 11. Global to WSL.
+[wsl2]
+networkingMode=mirrored
+# localhostForwarding is ignored in mirrored mode.
+
+[general]
+# Disable automatic distribution shutdown due to inactivity.
+# This retains resources; it does not start WSL after Windows restarts.
+instanceIdleTimeout=-1
